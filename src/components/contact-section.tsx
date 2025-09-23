@@ -139,7 +139,13 @@ export default function ContactSection() {
               </Form>
             </div>
             <div className="mt-12">
-                <SlidingLogoMarquee items={socialLinks} speed={40}  showControls={false} />
+                <SlidingLogoMarquee 
+                  items={socialLinks} 
+                  speed={20} 
+                  gap="2rem"
+                  scale={1.2}
+                  showControls={false} 
+                />
             </div>
           </div>
         </FadeIn>
