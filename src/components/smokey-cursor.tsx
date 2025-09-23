@@ -63,7 +63,7 @@ export default function SmokeyCursor({
   captureResolution = 512,
   densityDissipation = 3.5,
   velocityDissipation = 2,
-  pressure = 0.1,
+  pressure: pressureProp = 0.1,
   pressureIterations = 20,
   curl = 3,
   splatRadius = 0.2,
@@ -92,7 +92,7 @@ export default function SmokeyCursor({
       CAPTURE_RESOLUTION: captureResolution,
       DENSITY_DISSIPATION: densityDissipation,
       VELOCITY_DISSIPATION: velocityDissipation,
-      PRESSURE: pressure,
+      PRESSURE: pressureProp,
       PRESSURE_ITERATIONS: pressureIterations,
       CURL: curl,
       SPLAT_RADIUS: splatRadius,
@@ -1020,7 +1020,7 @@ export default function SmokeyCursor({
     }
   }, [
     simulationResolution, dyeResolution, captureResolution, densityDissipation, velocityDissipation,
-    pressure, pressureIterations, curl, splatRadius, splatForce, enableShading, colorUpdateSpeed,
+    pressureProp, pressureIterations, curl, splatRadius, splatForce, enableShading, colorUpdateSpeed,
     backgroundColor, transparent, className, disabled, intensity, followMouse, autoColors
   ]);
 
