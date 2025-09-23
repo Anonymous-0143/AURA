@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { User } from 'lucide-react';
+import SparkleNavbar from './sparkle-navbar';
+import { useRouter } from 'next/navigation';
 
 const NAV_LINKS = [
   { href: '#services', label: 'Services' },
@@ -13,6 +15,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [hasScrolled, setHasScrolled] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,6 +25,14 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleNavClick = (href: string) => {
+    if (href.startsWith('#')) {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push(href);
+    }
+  };
 
   return (
     <header
@@ -35,20 +46,15 @@ export default function Header() {
           <Link href="/" className="text-2xl font-bold text-white tracking-wider">
             AURA
           </Link>
-          <nav className="hidden md:flex items-center space-x-8">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-white hover:text-muted-foreground transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="hidden md:flex items-center space-x-8">
+            <SparkleNavbar
+              items={NAV_LINKS.map(link => link.label)}
+              onItemClick={(index) => handleNavClick(NAV_LINKS[index].href)}
+            />
              <Link href="/profile" className="text-white hover:text-muted-foreground transition-colors">
               <User />
             </Link>
-          </nav>
+          </div>
           {/* A placeholder for a potential mobile menu trigger can be added here */}
           <div className="md:hidden w-16">
           </div>
