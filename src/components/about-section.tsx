@@ -2,6 +2,30 @@ import Image from 'next/image';
 import { FadeIn } from '@/components/fade-in';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ScrollReveal from './scroll-reveal';
+import { GlowingCards, GlowingCard } from './glowing-cards';
+import { Zap, Gem, Target } from 'lucide-react';
+
+const qualities = [
+  {
+    icon: Gem,
+    title: 'Minimalism',
+    description: 'We believe less is more. Our designs are clean, uncluttered, and focused on what truly matters.',
+    glowColor: '#FFFFFF',
+  },
+  {
+    icon: Zap,
+    title: 'Functionality',
+    description: 'Beauty is nothing without purpose. We build intuitive, user-friendly experiences that work flawlessly.',
+    glowColor: '#FFFFFF',
+  },
+  {
+    icon: Target,
+    title: 'Impact',
+    description: 'Our goal is to create digital products that leave a lasting impression and achieve tangible results.',
+    glowColor: '#FFFFFF',
+  },
+];
+
 
 export default function AboutSection() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-image');
@@ -38,6 +62,39 @@ export default function AboutSection() {
               )}
             </div>
           </FadeIn>
+        </div>
+
+        <div className="mt-20 sm:mt-32">
+          <FadeIn>
+            <ScrollReveal
+              textClassName="text-4xl md:text-5xl font-bold text-center mb-12"
+              align="center"
+              size="2xl"
+              variant="default"
+            >
+              Our Qualities
+            </ScrollReveal>
+          </FadeIn>
+          <GlowingCards 
+            className="w-full"
+            backgroundColor="transparent"
+            enableHover={true}
+            responsive={true}
+            customTheme={{ cardBg: '#f3f4f6', textColor: '#1f2937' }}
+          >
+            {qualities.map((quality) => {
+              const Icon = quality.icon;
+              return (
+                <GlowingCard key={quality.title} glowColor={quality.glowColor}>
+                  <div className="flex flex-col items-center text-center">
+                    <Icon className="h-10 w-10 mb-4 text-black" />
+                    <h3 className="text-2xl font-bold mb-2">{quality.title}</h3>
+                    <p className="text-gray-600">{quality.description}</p>
+                  </div>
+                </GlowingCard>
+              );
+            })}
+          </GlowingCards>
         </div>
       </div>
     </section>
