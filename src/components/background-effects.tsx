@@ -68,14 +68,8 @@ export const GridBackground = ({
       <div
         className="absolute inset-0"
         style={{
-          backgroundSize: gridSize + "px " + gridSize + "px", // String concatenation
-          backgroundImage:
-            "linear-gradient(to right, " +
-            currentGridColor +
-            " 1px, transparent 1px), " +
-            "linear-gradient(to bottom, " +
-            currentGridColor +
-            " 1px, transparent 1px)", // String concatenation
+          backgroundSize: `${gridSize}px ${gridSize}px`,
+          backgroundImage: `linear-gradient(to right, ${currentGridColor} 1px, transparent 1px), linear-gradient(to bottom, ${currentGridColor} 1px, transparent 1px)`,
         }}
       />
 
@@ -83,14 +77,8 @@ export const GridBackground = ({
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black"
           style={{
-            maskImage:
-              "radial-gradient(ellipse at center, transparent " +
-              fadeIntensity +
-              "%, black)", // String concatenation
-            WebkitMaskImage:
-              "radial-gradient(ellipse at center, transparent " +
-              fadeIntensity +
-              "%, black)", // String concatenation
+            maskImage: `radial-gradient(ellipse at center, transparent ${fadeIntensity}%, black)`,
+            WebkitMaskImage: `radial-gradient(ellipse at center, transparent ${fadeIntensity}%, black)`,
           }}
         />
       )}
@@ -165,15 +153,8 @@ export const DotBackground = ({
       <div
         className="absolute inset-0"
         style={{
-          backgroundSize: spacing + "px " + spacing + "px", // String concatenation
-          backgroundImage:
-            "radial-gradient(" +
-            currentDotColor +
-            " " +
-            dotSize +
-            "px, transparent " +
-            dotSize +
-            "px)", // String concatenation
+          backgroundSize: `${spacing}px ${spacing}px`,
+          backgroundImage: `radial-gradient(${currentDotColor} ${dotSize}px, transparent ${dotSize}px)`,
         }}
       />
 
@@ -181,14 +162,8 @@ export const DotBackground = ({
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white dark:bg-black"
           style={{
-            maskImage:
-              "radial-gradient(ellipse at center, transparent " +
-              fadeIntensity +
-              "%, black)", // String concatenation
-            WebkitMaskImage:
-              "radial-gradient(ellipse at center, transparent " +
-              fadeIntensity +
-              "%, black)", // String concatenation
+            maskImage: `radial-gradient(ellipse at center, transparent ${fadeIntensity}%, black)`,
+            WebkitMaskImage: `radial-gradient(ellipse at center, transparent ${fadeIntensity}%, black)`,
           }}
         />
       )}
