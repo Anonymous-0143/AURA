@@ -7,10 +7,11 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { FadeIn } from '@/components/fade-in';
 import ScrollReveal from './scroll-reveal';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -45,25 +46,34 @@ export default function ContactSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="max-w-2xl mx-auto">
-          <ScrollReveal
+            <ScrollReveal
               textClassName="text-4xl md:text-5xl font-bold text-center text-white mb-12"
               align="center"
               size="2xl"
             >
               Contact Us
             </ScrollReveal>
-            <div className="border border-border rounded-xl p-8 md:p-12 mb-12">
+            <div className="bg-white/5 rounded-xl p-8 md:p-12 mb-12 border border-border backdrop-blur-sm">
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
                   <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="relative">
                         <FormControl>
-                          <Input placeholder="Name" {...field} className="bg-white text-black placeholder:text-gray-500 border-gray-300 focus:border-black focus:ring-black" />
+                          <Input 
+                            placeholder=" " 
+                            {...field} 
+                            className="peer bg-transparent border-0 border-b-2 border-gray-600 rounded-none px-0 text-white placeholder-transparent focus:border-white focus:ring-0 focus-visible:ring-0" 
+                          />
                         </FormControl>
-                        <FormMessage />
+                        <FormLabel className={cn(
+                          "absolute left-0 -top-3.5 text-gray-400 text-sm transition-all",
+                          "peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2",
+                          "peer-focus:-top-3.5 peer-focus:text-white peer-focus:text-sm"
+                        )}>Name</FormLabel>
+                        <FormMessage className="absolute -bottom-6" />
                       </FormItem>
                     )}
                   />
@@ -71,11 +81,21 @@ export default function ContactSection() {
                     control={form.control}
                     name="email"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="relative">
                         <FormControl>
-                          <Input type="email" placeholder="Email" {...field} className="bg-white text-black placeholder:text-gray-500 border-gray-300 focus:border-black focus:ring-black" />
+                          <Input 
+                            type="email" 
+                            placeholder=" " 
+                            {...field} 
+                            className="peer bg-transparent border-0 border-b-2 border-gray-600 rounded-none px-0 text-white placeholder-transparent focus:border-white focus:ring-0 focus-visible:ring-0" 
+                          />
                         </FormControl>
-                        <FormMessage />
+                         <FormLabel className={cn(
+                          "absolute left-0 -top-3.5 text-gray-400 text-sm transition-all",
+                          "peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2",
+                          "peer-focus:-top-3.5 peer-focus:text-white peer-focus:text-sm"
+                        )}>Email</FormLabel>
+                        <FormMessage className="absolute -bottom-6" />
                       </FormItem>
                     )}
                   />
@@ -83,17 +103,26 @@ export default function ContactSection() {
                     control={form.control}
                     name="message"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem className="relative">
                         <FormControl>
-                          <Textarea placeholder="Message" {...field} className="bg-white text-black placeholder:text-gray-500 border-gray-300 focus:border-black focus:ring-black min-h-[150px]" />
+                          <Textarea 
+                            placeholder=" " 
+                            {...field} 
+                            className="peer bg-transparent border-0 border-b-2 border-gray-600 rounded-none px-0 text-white placeholder-transparent focus:border-white focus:ring-0 focus-visible:ring-0 min-h-[100px]" 
+                          />
                         </FormControl>
-                        <FormMessage />
+                        <FormLabel className={cn(
+                          "absolute left-0 -top-3.5 text-gray-400 text-sm transition-all",
+                          "peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-2",
+                          "peer-focus:-top-3.5 peer-focus:text-white peer-focus:text-sm"
+                        )}>Message</FormLabel>
+                        <FormMessage className="absolute -bottom-6" />
                       </FormItem>
                     )}
                   />
                   <Button
                     type="submit"
-                    className="w-full bg-black text-white border border-white rounded-md hover:bg-white hover:text-black transition-colors duration-300 text-lg py-3"
+                    className="w-full bg-white text-black border border-transparent rounded-md hover:bg-transparent hover:text-white hover:border-white transition-colors duration-300 text-lg py-3 mt-6"
                   >
                     Submit
                   </Button>
