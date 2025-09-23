@@ -13,6 +13,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Camera } from 'lucide-react';
+import ScrollReveal from '@/components/scroll-reveal';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -57,7 +58,9 @@ export default function ProfilePage() {
       <Header />
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-md mx-auto bg-white/10 rounded-xl shadow-lg p-8">
-          <h1 className="text-3xl font-bold text-center text-white mb-8">Create Profile</h1>
+          <ScrollReveal textClassName="text-3xl font-bold text-center text-white mb-8" size="xl" align="center">
+            Create Profile
+          </ScrollReveal>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="flex justify-center">

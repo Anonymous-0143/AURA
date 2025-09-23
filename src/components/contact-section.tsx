@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { FadeIn } from '@/components/fade-in';
+import ScrollReveal from './scroll-reveal';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -44,7 +45,13 @@ export default function ContactSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-12">Contact Us</h2>
+          <ScrollReveal
+              textClassName="text-4xl md:text-5xl font-bold text-center text-white mb-12"
+              align="center"
+              size="2xl"
+            >
+              Contact Us
+            </ScrollReveal>
             <div className="border border-border rounded-xl p-8 md:p-12 mb-12">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">

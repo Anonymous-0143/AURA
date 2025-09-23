@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import ScrollReveal from "./scroll-reveal";
 
 export interface ThreeDCarouselItem {
   id: number;
@@ -109,7 +110,13 @@ const ThreeDCarousel = ({
       className="py-20 sm:py-32 bg-black text-white"
     >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold">{subtitle}</h2>
+            <ScrollReveal
+              textClassName="text-4xl md:text-5xl font-bold"
+              align="center"
+              size="2xl"
+            >
+              {subtitle}
+            </ScrollReveal>
             <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">{tagline}</p>
         </div>
       <div

@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Briefcase, Globe, BrainCircuit } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { FadeIn } from '@/components/fade-in';
+import ScrollReveal from './scroll-reveal';
 
 type Service = {
   icon: LucideIcon;
@@ -32,7 +33,13 @@ export default function ServicesSection() {
     <section id="services" className="py-20 sm:py-32 bg-black">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-12">Services</h2>
+        <ScrollReveal
+            textClassName="text-4xl md:text-5xl font-bold text-center text-white mb-12"
+            align="center"
+            size="2xl"
+          >
+            Services
+          </ScrollReveal>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((service, index) => (
