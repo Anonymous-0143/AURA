@@ -3,15 +3,10 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-  src?: string;
-  alt?: string;
-  fallback?: React.ReactNode;
-  status?: "online" | "offline" | "away" | "busy" | null;
-}
+interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, src, alt, fallback, status, ...props }, ref) => {
+  ({ className, ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -34,16 +29,8 @@ const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
   ({ className, src, alt, onError, onLoad, ...props }, ref) => {
     const [isLoaded, setIsLoaded] = React.useState(false);
     const [imgError, setImgError] = React.useState(false);
-    const [defaultAvatar, setDefaultAvatar] = React.useState('');
-
-    React.useEffect(() => {
-        setDefaultAvatar(`https://robohash.org/${Math.random().toString(36).substring(7)}.png`);
-    }, [])
-
-    const finalSrc = src && !imgError ? src : defaultAvatar;
 
     const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-      console.log("AvatarImage error occurred, using fallback");
       setImgError(true);
       if (onError) onError(e);
     };
@@ -53,14 +40,14 @@ const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
       if (onLoad) onLoad(e);
     };
 
-    if (!finalSrc) {
+    if (!src || imgError) {
         return null;
     }
 
     return (
       <img
         ref={ref}
-        src={finalSrc}
+        src={src}
         alt={alt || "Avatar"}
         className={cn(
           "aspect-square h-full w-full object-cover",

@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { User } from 'lucide-react';
 import SparkleNavbar from './sparkle-navbar';
 import { useRouter } from 'next/navigation';
+import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
+import { User } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#services', label: 'Services' },
@@ -15,9 +16,12 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [randomSeed, setRandomSeed] = useState('');
   const router = useRouter();
 
   useEffect(() => {
+    setRandomSeed(Math.random().toString(36).substring(7));
+
     const handleScroll = () => {
       setHasScrolled(window.scrollY > 10);
     };
@@ -26,7 +30,8 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (index: number) => {
+    const href = NAV_LINKS[index].href;
     if (href.startsWith('#')) {
       document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
     } else {
@@ -49,14 +54,27 @@ export default function Header() {
           <div className="hidden md:flex items-center space-x-8">
             <SparkleNavbar
               items={NAV_LINKS.map(link => link.label)}
-              onItemClick={(index) => handleNavClick(NAV_LINKS[index].href)}
+              onItemClick={handleNavClick}
             />
              <Link href="/profile" className="text-white hover:text-muted-foreground transition-colors">
-              <User />
+                <Avatar>
+                  <AvatarImage src={`https://robohash.org/${randomSeed}.png`} />
+                  <AvatarFallback>
+                    <User />
+                  </AvatarFallback>
+                </Avatar>
             </Link>
           </div>
           {/* A placeholder for a potential mobile menu trigger can be added here */}
-          <div className="md:hidden w-16">
+          <div className="md:hidden flex items-center">
+            <Link href="/profile" className="text-white hover:text-muted-foreground transition-colors">
+              <Avatar>
+                <AvatarImage src={`https://robohash.org/${randomSeed}.png`} />
+                <AvatarFallback>
+                  <User />
+                </AvatarFallback>
+              </Avatar>
+            </Link>
           </div>
         </div>
       </div>
