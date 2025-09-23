@@ -56,25 +56,25 @@ export default function Header() {
               items={NAV_LINKS.map(link => link.label)}
               onItemClick={handleNavClick}
             />
-             <Link href="/profile" className="text-white hover:text-muted-foreground transition-colors">
+             <div className="text-white hover:text-muted-foreground transition-colors cursor-default">
                 <Avatar>
                   <AvatarImage src={`https://robohash.org/${randomSeed}.png`} />
                   <AvatarFallback>
                     <User />
                   </AvatarFallback>
                 </Avatar>
-            </Link>
+            </div>
           </div>
           {/* A placeholder for a potential mobile menu trigger can be added here */}
           <div className="md:hidden flex items-center">
-            <Link href="/profile" className="text-white hover:text-muted-foreground transition-colors">
+            <div className="text-white hover:text-muted-foreground transition-colors cursor-default">
               <Avatar>
                 <AvatarImage src={`https://robohash.org/${randomSeed}.png`} />
                 <AvatarFallback>
                   <User />
                 </AvatarFallback>
               </Avatar>
-            </Link>
+            </div>
           </div>
         </div>
       </div>
