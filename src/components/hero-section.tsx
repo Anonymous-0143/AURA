@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { FadeIn } from '@/components/fade-in';
 import { GridBackground } from './background-effects';
+import ScrollReveal from './scroll-reveal';
 
 export default function HeroSection() {
   return (
@@ -8,9 +9,13 @@ export default function HeroSection() {
       <GridBackground className="absolute inset-0 h-full w-full" />
       <div className="relative z-10 px-4">
         <FadeIn>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter">
+          <ScrollReveal
+            textClassName="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter"
+            size="2xl"
+            align="center"
+          >
             Build. Innovate. Integrate.
-          </h1>
+          </ScrollReveal>
         </FadeIn>
         <FadeIn delay="delay-300">
           <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-muted-foreground">
