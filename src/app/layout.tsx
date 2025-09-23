@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import ClientDock from '@/components/client-dock';
 
 export const metadata: Metadata = {
   title: 'AURA Minimal',
@@ -22,7 +21,6 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         {children}
-        <ClientDock />
         <Toaster />
       </body>
     </html>
