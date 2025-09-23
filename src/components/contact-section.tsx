@@ -10,33 +10,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { FadeIn } from '@/components/fade-in';
-import { SlidingLogoMarquee, type SlidingLogoMarqueeItem } from './sliding-logo-marquee';
-import { Github, Twitter, Linkedin } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
-
-const socialLogos: SlidingLogoMarqueeItem[] = [
-  {
-    id: 'github',
-    content: <Github className="h-full w-full" />,
-    href: 'https://github.com',
-  },
-  {
-    id: 'twitter',
-    content: <Twitter className="h-full w-full" />,
-    href: 'https://twitter.com',
-  },
-  {
-    id: 'linkedin',
-    content: <Linkedin className="h-full w-full" />,
-    href: 'https://linkedin.com',
-  },
-];
-
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -114,8 +93,6 @@ export default function ContactSection() {
                 </form>
               </Form>
             </div>
-
-            <SlidingLogoMarquee items={socialLogos} className="text-white" />
           </div>
         </FadeIn>
       </div>
