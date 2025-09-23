@@ -10,7 +10,7 @@ import { User } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
+  { href: '#about', label: 'About Us' },
   { href: '#contact', label: 'Contact' },
 ];
 
