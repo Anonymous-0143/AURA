@@ -1,50 +1,97 @@
 "use client"
 
 import * as React from "react"
-import * as AvatarPrimitive from "@radix-ui/react-avatar"
-
 import { cn } from "@/lib/utils"
 
-const Avatar = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
-      className
-    )}
-    {...props}
-  />
-))
-Avatar.displayName = AvatarPrimitive.Root.displayName
+interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
+  src?: string;
+  alt?: string;
+  fallback?: React.ReactNode;
+  status?: "online" | "offline" | "away" | "busy" | null;
+}
 
-const AvatarImage = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image
-    ref={ref}
-    className={cn("aspect-square h-full w-full", className)}
-    {...props}
-  />
-))
-AvatarImage.displayName = AvatarPrimitive.Image.displayName
+const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
+  ({ className, src, alt, fallback, status, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+          "transition-all duration-300 ease-in-out hover:scale-105",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+);
 
-const AvatarFallback = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Fallback>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Fallback
-    ref={ref}
-    className={cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-muted",
-      className
-    )}
-    {...props}
-  />
-))
-AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
+Avatar.displayName = "Avatar";
 
-export { Avatar, AvatarImage, AvatarFallback }
+interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {}
+
+const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
+  ({ className, src, alt, onError, onLoad, ...props }, ref) => {
+    const [isLoaded, setIsLoaded] = React.useState(false);
+    const [imgError, setImgError] = React.useState(false);
+    const [defaultAvatar, setDefaultAvatar] = React.useState('');
+
+    React.useEffect(() => {
+        setDefaultAvatar(`https://robohash.org/${Math.random().toString(36).substring(7)}.png`);
+    }, [])
+
+    const finalSrc = src && !imgError ? src : defaultAvatar;
+
+    const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+      console.log("AvatarImage error occurred, using fallback");
+      setImgError(true);
+      if (onError) onError(e);
+    };
+
+    const handleLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+      setIsLoaded(true);
+      if (onLoad) onLoad(e);
+    };
+
+    if (!finalSrc) {
+        return null;
+    }
+
+    return (
+      <img
+        ref={ref}
+        src={finalSrc}
+        alt={alt || "Avatar"}
+        className={cn(
+          "aspect-square h-full w-full object-cover",
+          "transition-opacity duration-300 ease-in-out",
+          isLoaded ? "opacity-100" : "opacity-0",
+          className
+        )}
+        onError={handleError}
+        onLoad={handleLoad}
+        {...props}
+      />
+    );
+  }
+);
+AvatarImage.displayName = "AvatarImage";
+
+interface AvatarFallbackProps extends React.HTMLAttributes<HTMLDivElement> {}
+
+const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "flex h-full w-full items-center justify-center rounded-full bg-muted",
+        "animate-in fade-in-0 zoom-in-0 duration-300",
+        className
+      )}
+      {...props}
+    />
+  )
+);
+AvatarFallback.displayName = "AvatarFallback";
+
+export { Avatar, AvatarImage, AvatarFallback };
