@@ -4,6 +4,8 @@ import ServicesSection from '@/components/services-section';
 import AboutSection from '@/components/about-section';
 import ContactSection from '@/components/contact-section';
 import Footer from '@/components/footer';
+import ThreeDCarousel from '@/components/three-d-carousel';
+import { CAROUSEL_ITEMS } from '@/lib/carousel-data';
 
 export default function Home() {
   return (
@@ -12,6 +14,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ServicesSection />
+        <ThreeDCarousel items={CAROUSEL_ITEMS} />
         <AboutSection />
         <ContactSection />
       </main>
