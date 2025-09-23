@@ -31,7 +31,7 @@ export default function AboutSection() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-image');
   
   return (
-    <section id="about" className="py-20 sm:py-32 bg-white text-black">
+    <section id="about" className="py-20 sm:py-32 bg-black text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           <FadeIn>
@@ -39,11 +39,10 @@ export default function AboutSection() {
               <ScrollReveal
                 textClassName="text-4xl md:text-5xl font-bold mb-6"
                 size="2xl"
-                variant="default"
               >
                 About AURA
               </ScrollReveal>
-              <p className="text-lg text-gray-700 leading-relaxed">
+              <p className="text-lg text-muted-foreground leading-relaxed">
                 At AURA, we believe in the power of minimalism. Our design philosophy is rooted in clean aesthetics, purposeful functionality, and the beauty of simplicity. We specialize in creating digital experiences that are not only visually stunning but also intuitive and impactful. Our mission is to strip away the unnecessary, leaving behind a pure and focused product that resonates with its audience.
               </p>
             </div>
@@ -70,7 +69,6 @@ export default function AboutSection() {
               textClassName="text-4xl md:text-5xl font-bold text-center mb-12"
               align="center"
               size="2xl"
-              variant="default"
             >
               Our Qualities
             </ScrollReveal>
@@ -80,16 +78,16 @@ export default function AboutSection() {
             backgroundColor="transparent"
             enableHover={true}
             responsive={true}
-            customTheme={{ cardBg: '#f3f4f6', textColor: '#1f2937' }}
+            customTheme={{ cardBg: '#1f2937', textColor: '#f3f4f6' }}
           >
             {qualities.map((quality) => {
               const Icon = quality.icon;
               return (
                 <GlowingCard key={quality.title} glowColor={quality.glowColor}>
                   <div className="flex flex-col items-center text-center">
-                    <Icon className="h-10 w-10 mb-4 text-black" />
+                    <Icon className="h-10 w-10 mb-4 text-white" />
                     <h3 className="text-2xl font-bold mb-2">{quality.title}</h3>
-                    <p className="text-gray-600">{quality.description}</p>
+                    <p className="text-gray-400">{quality.description}</p>
                   </div>
                 </GlowingCard>
               );
