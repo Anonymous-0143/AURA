@@ -59,9 +59,9 @@ export const GlowingCard: React.FC<GlowingCardProps> = ({
     <div
       className={cn(
         "relative flex-1 min-w-[14rem] p-6 rounded-2xl",
-        "bg-[var(--cardBg,white)] dark:bg-[var(--cardBg,black)] text-[var(--textColor,black)] dark:text-[var(--textColor,white)] border border-[var(--cardBorder,transparent)]",
+        "bg-[var(--cardBg,theme(colors.card.DEFAULT))] text-[var(--textColor,theme(colors.card.foreground))] border border-[var(--cardBorder,theme(colors.border))]",
         "transition-all duration-400 ease-out",
-        hoverEffect && "hover:bg-[var(--hoverBg,white)] dark:hover:bg-[var(--hoverBg,black)]",
+        hoverEffect && "hover:bg-[var(--hoverBg,theme(colors.accent))] dark:hover:bg-[var(--hoverBg,theme(colors.accent))]",
         className
       )}
       style={{

@@ -78,12 +78,11 @@ export default function AboutSection() {
             backgroundColor="transparent"
             enableHover={true}
             responsive={true}
-            customTheme={{ cardBg: '#1f2937', textColor: '#f3f4f6' }}
           >
             {qualities.map((quality) => {
               const Icon = quality.icon;
               return (
-                <GlowingCard key={quality.title} glowColor={quality.glowColor}>
+                <GlowingCard key={quality.title} glowColor={quality.glowColor} className="bg-card text-card-foreground border-border">
                   <div className="flex flex-col items-center text-center">
                     <Icon className="h-10 w-10 mb-4 text-white" />
                     <h3 className="text-2xl font-bold mb-2">{quality.title}</h3>
