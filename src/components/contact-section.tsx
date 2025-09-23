@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { Linkedin, Instagram, Facebook } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,12 +13,20 @@ import { useToast } from '@/hooks/use-toast';
 import { FadeIn } from '@/components/fade-in';
 import ScrollReveal from './scroll-reveal';
 import { cn } from '@/lib/utils';
+import SlidingLogoMarquee from './sliding-logo-marquee';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
+
+const socialLinks = [
+  { id: 'linkedin', href: 'https://linkedin.com', content: <Linkedin /> },
+  { id: 'instagram', href: 'https://instagram.com', content: <Instagram /> },
+  { id: 'facebook', href: 'https://facebook.com', content: <Facebook /> },
+];
+
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -128,6 +137,9 @@ export default function ContactSection() {
                   </Button>
                 </form>
               </Form>
+            </div>
+            <div className="mt-12">
+                <SlidingLogoMarquee items={socialLinks} speed={40}  showControls={false} />
             </div>
           </div>
         </FadeIn>
