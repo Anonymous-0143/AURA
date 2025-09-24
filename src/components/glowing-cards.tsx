@@ -159,7 +159,15 @@ export const GlowingCards: React.FC<GlowingCardsProps> = ({
             responsive && "flex-col sm:flex-row "
           )}
         >
-          {children}
+          {React.Children.map(children, (child) => {
+            if (React.isValidElement(child) && child.type === GlowingCard) {
+                return React.cloneElement(child, {
+                    ...child.props,
+                    className: cn(child.props.className, 'hover:scale-105')
+                })
+            }
+            return child
+          })}
         </div>
 
         {enableGlow && (
@@ -190,12 +198,12 @@ export const GlowingCards: React.FC<GlowingCardsProps> = ({
                   return React.cloneElement(child as React.ReactElement<any>, {
                     className: cn(
                       child.props.className,
-                      "bg-opacity-15 dark:bg-opacity-15",
+                      "bg-opacity-100 dark:bg-opacity-100",
                       "border-opacity-100 dark:border-opacity-100"
                     ),
                     style: {
                       ...child.props.style,
-                      backgroundColor: cardGlowColor + "15",
+                      backgroundColor: cardGlowColor + "1A", // Slight background tint
                       borderColor: cardGlowColor,
                       boxShadow: "0 0 0 1px inset " + cardGlowColor,
                     },

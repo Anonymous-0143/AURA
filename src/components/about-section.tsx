@@ -3,7 +3,7 @@ import { FadeIn } from '@/components/fade-in';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import ScrollReveal from './scroll-reveal';
 import { GlowingCards, GlowingCard } from './glowing-cards';
-import { Zap, Gem, Target } from 'lucide-react';
+import { Zap, Gem, Target, Eye, Palette, Lightbulb } from 'lucide-react';
 
 const qualities = [
   {
@@ -22,6 +22,24 @@ const qualities = [
     icon: Target,
     title: 'Impact',
     description: 'Our goal is to create digital products that leave a lasting impression and achieve tangible results.',
+    glowColor: '#FFFFFF',
+  },
+  {
+    icon: Eye,
+    title: 'Clarity',
+    description: 'We prioritize clear communication and transparent processes, ensuring you\'re always in the loop.',
+    glowColor: '#FFFFFF',
+  },
+  {
+    icon: Palette,
+    title: 'Elegance',
+    description: 'Our designs are not just functional, but also aesthetically pleasing, creating a delightful user experience.',
+    glowColor: '#FFFFFF',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Innovation',
+    description: 'We constantly explore new technologies and ideas to bring fresh and innovative solutions to your projects.',
     glowColor: '#FFFFFF',
   },
 ];
@@ -78,6 +96,7 @@ export default function AboutSection() {
             backgroundColor="transparent"
             enableHover={true}
             responsive={true}
+            gap="1.5rem"
           >
             {qualities.map((quality) => {
               const Icon = quality.icon;
