@@ -16,19 +16,19 @@ const services: Service[] = [
     icon: Briefcase,
     title: 'Portfolio Building',
     description: 'Crafting stunning, minimalist portfolios that showcase your best work and tell your unique story.',
-    color: '#3b82f6',
+    color: '#60a5fa',
   },
   {
     icon: Globe,
     title: 'Website Building',
     description: 'Developing clean, modern, and fully responsive websites that provide an exceptional user experience.',
-    color: '#10b981',
+    color: '#34d399',
   },
   {
     icon: BrainCircuit,
     title: 'AI Integration',
     description: 'Seamlessly integrating cutting-edge AI features to elevate your digital products and services.',
-    color: '#8b5cf6',
+    color: '#a78bfa',
   },
 ];
 
